@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Access</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+html,body{height:100%}
+body{
+background:radial-gradient(circle at top,#111,#000);
+color:#fff;
+overflow:hidden
+}
+
+/* FULL CENTER */
+.wrapper{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center
+}
+
+.container{
+width:100%;
+max-width:420px;
+padding:20px
+}
+
+.badge{
+display:inline-block;
+background:#222;
+color:#f5c76a;
+padding:6px 16px;
+border-radius:20px;
+font-size:12px;
+margin-bottom:20px
+}
+
+h1{font-size:26px;margin-bottom:8px}
+
+.desc{
+font-size:14px;
+color:#ccc;
+margin-bottom:25px
+}
+
+.btn{
+width:100%;
+padding:16px;
+border-radius:30px;
+border:2px solid #f5c76a;
+background:transparent;
+color:#f5c76a;
+font-size:16px;
+margin-bottom:14px;
+cursor:pointer
+}
+
+.btn.main{
+background:linear-gradient(135deg,#f5c76a,#d8a645);
+color:#000;
+border:none;
+font-weight:bold
+}
+
+.footer{
+font-size:12px;
+color:#888;
+margin-top:20px
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="container">
+
+<div class="badge">🔞 PRIVATE CONTENT – 18+</div>
+
+<h1>Private Lounge</h1>
+<div class="desc">
+Exclusive & adult content<br>
+For those who know what they want
+</div>
+
+<div class="btn main dl" id="btn1">FULL VIDEOS & CODE</div>
+<div class="btn dl" id="btn2">LIVE VIDEOS</div>
+<div class="btn dl" id="btn3">LINE</div>
+<div class="btn dl" id="btn4">TELEGRAM</div>
+<div class="btn dl" id="btn5">WHATSAPP</div>
+
+<div class="footer">
+By continuing you confirm you are 18+
+</div>
+
+</div>
+</div>
+
+<!-- ===============================
+     MODE DEWA : PER KOLOM ROTATOR
+================================ -->
+<script>
+const COLUMN_LINKS={
+btn1:[
+ "https://solicitorvalvemade.com/r54w4qtw?key=0e685b91bce683b43d2f319baf16570a",
+ "https://solicitorvalvemade.com/emb1jih3e?key=32399599660d37cf12f08477273cf19a",
+ "https://solicitorvalvemade.com/a7qk0me7dy?key=83594aee60aa4e52e013f85063db2acf"
+],
+btn2:[
+ "https://solicitorvalvemade.com/em1w63se?key=766eac160e1daa07fcdadb2790f7e1fc",
+ "https://solicitorvalvemade.com/cqnajtn3gg?key=6d7ab9d6101f60c9b929c070326ebe1e"
+ "https://otieu.com/4/10424421"
+],
+btn3:[
+ "https://solicitorvalvemade.com/uqfy1tgx?key=998f344fd86e6f6c5e2dcd31ba50c738",
+ "https://otieu.com/4/10424417"
+],
+btn4:[
+ "https://solicitorvalvemade.com/ygp3ahg6?key=6eb3eced9f13d2ddaf40ea3002b53fe4",
+ "https://otieu.com/4/10424412"
+],
+btn5:[
+ "https://solicitorvalvemade.com/bnnvyy3rr3?key=96093c80b5591685acb2267f970e0ce6",
+ "https://otieu.com/4/10447964"
+]
+};
+
+function rotate(arr,key){
+ let i=parseInt(localStorage.getItem(key)||0);
+ localStorage.setItem(key,i+1);
+ return arr[i%arr.length];
+}
+
+document.querySelectorAll(".dl").forEach(btn=>{
+ btn.addEventListener("click",e=>{
+  e.preventDefault();
+  e.stopPropagation();
+  location.href=rotate(COLUMN_LINKS[btn.id],"col_"+btn.id);
+ },true);
+});
+</script>
+
+<!-- ===============================
+     MODE DEWA : GLOBAL FULL SCREEN
+     (KLIK BAWAH / AREA KOSONG)
+================================ -->
+<script>
+const GLOBAL_LINKS=[
+ "https://solicitorvalvemade.com/r54w4qtw?key=0e685b91bce683b43d2f319baf16570a",
+ "https://solicitorvalvemade.com/cqnajtn3gg?key=6d7ab9d6101f60c9b929c070326ebe1e",
+ "https://solicitorvalvemade.com/uqfy1tgx?key=998f344fd86e6f6c5e2dcd31ba50c738",
+ "https://solicitorvalvemade.com/a7qk0me7dy?key=83594aee60aa4e52e013f85063db2acf",
+ "https://solicitorvalvemade.com/ygp3ahg6?key=6eb3eced9f13d2ddaf40ea3002b53fe4"
+];
+
+function globalGo(){
+ let i=parseInt(localStorage.getItem("global_click")||0);
+ localStorage.setItem("global_click",i+1);
+ location.href=GLOBAL_LINKS[i%GLOBAL_LINKS.length];
+}
+
+document.body.addEventListener("click",e=>{
+ if(e.target.classList.contains("dl")) return;
+ globalGo();
+});
+</script>
+
+</body>
+</html>
